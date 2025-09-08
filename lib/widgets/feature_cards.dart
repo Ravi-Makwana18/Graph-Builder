@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../utils/app_theme.dart';
 
 class FeatureCards extends StatefulWidget {
+  const FeatureCards({super.key});
+
   @override
   State<FeatureCards> createState() => _FeatureCardsState();
 }
@@ -30,7 +32,7 @@ class _FeatureCardsState extends State<FeatureCards>
     }).toList();
 
     _slideAnimations = _controllers.map((controller) {
-      return Tween<Offset>(begin: Offset(0, 0.3), end: Offset.zero).animate(
+      return Tween<Offset>(begin: const Offset(0, 0.3), end: Offset.zero).animate(
         CurvedAnimation(parent: controller, curve: Curves.easeOutCubic),
       );
     }).toList();
@@ -65,7 +67,7 @@ class _FeatureCardsState extends State<FeatureCards>
             horizontal: isMobile ? 16 : 24,
             vertical: isMobile ? 40 : 60,
           ),
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
@@ -79,7 +81,7 @@ class _FeatureCardsState extends State<FeatureCards>
             children: [
               // Section Header
               Container(
-                constraints: BoxConstraints(maxWidth: 600),
+                constraints: const BoxConstraints(maxWidth: 600),
                 margin: EdgeInsets.only(bottom: isMobile ? 32 : 48),
                 child: Column(
                   children: [
@@ -87,11 +89,11 @@ class _FeatureCardsState extends State<FeatureCards>
                       'Powerful Features',
                       textAlign: TextAlign.center,
                       style: isMobile 
-                        ? AppTheme.headingLarge.copyWith(
+                        ? AppTheme.heading1.copyWith(
                             fontSize: 28, 
                             fontWeight: FontWeight.w800
                           )
-                        : AppTheme.displayMedium.copyWith(
+                        : AppTheme.heading1.copyWith(
                             fontSize: isTablet ? 36 : 40, 
                             fontWeight: FontWeight.w800
                           ),
@@ -118,12 +120,12 @@ class _FeatureCardsState extends State<FeatureCards>
               
               // Feature Cards Grid
               Container(
-                constraints: BoxConstraints(maxWidth: 1200),
+                constraints: const BoxConstraints(maxWidth: 1200),
                 child: LayoutBuilder(
                   builder: (context, localConstraints) {
                     return GridView.count(
                       shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
+                      physics: const NeverScrollableScrollPhysics(),
                       crossAxisCount: isMobile ? 1 : (isTablet ? 2 : 4),
                       crossAxisSpacing: isMobile ? 0 : 20,
                       mainAxisSpacing: isMobile ? 16 : 20,
@@ -198,13 +200,13 @@ class _FeatureCardsState extends State<FeatureCards>
               BoxShadow(
                 color: Colors.black.withOpacity(0.05),
                 blurRadius: 15,
-                offset: Offset(0, 8),
+                offset: const Offset(0, 8),
                 spreadRadius: 1,
               ),
               BoxShadow(
                 color: color.withOpacity(0.1),
                 blurRadius: 20,
-                offset: Offset(0, 4),
+                offset: const Offset(0, 4),
               ),
             ],
           ),
@@ -220,7 +222,7 @@ class _FeatureCardsState extends State<FeatureCards>
     return Row(
       children: [
         Container(
-          padding: EdgeInsets.all(12),
+          padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
@@ -235,7 +237,7 @@ class _FeatureCardsState extends State<FeatureCards>
               BoxShadow(
                 color: color.withOpacity(0.3),
                 blurRadius: 8,
-                offset: Offset(0, 4),
+                offset: const Offset(0, 4),
               ),
             ],
           ),
@@ -245,7 +247,7 @@ class _FeatureCardsState extends State<FeatureCards>
             size: 24,
           ),
         ),
-        SizedBox(width: 16),
+        const SizedBox(width: 16),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -253,13 +255,13 @@ class _FeatureCardsState extends State<FeatureCards>
             children: [
               Text(
                 title,
-                style: AppTheme.headingSmall.copyWith(
+                style: AppTheme.heading3.copyWith(
                   fontWeight: FontWeight.w700,
                   color: color,
                   fontSize: 16,
                 ),
               ),
-              SizedBox(height: 4),
+              const SizedBox(height: 4),
               Text(
                 description,
                 style: AppTheme.bodySmall.copyWith(
@@ -282,7 +284,7 @@ class _FeatureCardsState extends State<FeatureCards>
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Container(
-          padding: EdgeInsets.all(16),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
@@ -297,7 +299,7 @@ class _FeatureCardsState extends State<FeatureCards>
               BoxShadow(
                 color: color.withOpacity(0.3),
                 blurRadius: 12,
-                offset: Offset(0, 6),
+                offset: const Offset(0, 6),
               ),
             ],
           ),
@@ -307,16 +309,16 @@ class _FeatureCardsState extends State<FeatureCards>
             size: 32,
           ),
         ),
-        SizedBox(height: 20),
+        const SizedBox(height: 20),
         Text(
           title,
-          style: AppTheme.headingMedium.copyWith(
+          style: AppTheme.heading3.copyWith(
             fontWeight: FontWeight.w700,
             color: color,
           ),
           textAlign: TextAlign.center,
         ),
-        SizedBox(height: 12),
+        const SizedBox(height: 12),
         Text(
           description,
           style: AppTheme.bodyMedium.copyWith(
