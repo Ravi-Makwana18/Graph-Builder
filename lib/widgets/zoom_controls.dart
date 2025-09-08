@@ -12,7 +12,7 @@ class FloatingZoomControls extends StatefulWidget {
   final VoidCallback onFitToScreen;
 
   const FloatingZoomControls({
-    Key? key,
+    super.key,
     required this.currentScale,
     required this.minScale,
     required this.maxScale,
@@ -20,7 +20,7 @@ class FloatingZoomControls extends StatefulWidget {
     required this.onZoomOut,
     required this.onZoomReset,
     required this.onFitToScreen,
-  }) : super(key: key);
+  });
 
   @override
   State<FloatingZoomControls> createState() => _FloatingZoomControlsState();
@@ -36,12 +36,12 @@ class _FloatingZoomControlsState extends State<FloatingZoomControls>
   void initState() {
     super.initState();
     _slideController = AnimationController(
-      duration: Duration(milliseconds: 600),
+      duration: const Duration(milliseconds: 600),
       vsync: this,
     );
     
     _slideAnimation = Tween<Offset>(
-      begin: Offset(1.2, 0),
+      begin: const Offset(1.2, 0),
       end: Offset.zero,
     ).animate(CurvedAnimation(
       parent: _slideController,
@@ -80,13 +80,13 @@ class _FloatingZoomControlsState extends State<FloatingZoomControls>
             BoxShadow(
               color: Colors.black.withOpacity(0.15),
               blurRadius: 20,
-              offset: Offset(0, 10),
+              offset: const Offset(0, 10),
               spreadRadius: 2,
             ),
             BoxShadow(
               color: AppTheme.primaryColor.withOpacity(0.1),
               blurRadius: 30,
-              offset: Offset(0, 5),
+              offset: const Offset(0, 5),
             ),
           ],
         ),
@@ -99,7 +99,7 @@ class _FloatingZoomControlsState extends State<FloatingZoomControls>
               children: [
                 // Header
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
@@ -108,7 +108,7 @@ class _FloatingZoomControlsState extends State<FloatingZoomControls>
                       ],
                     ),
                   ),
-                  child: Row(
+                  child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
@@ -123,7 +123,7 @@ class _FloatingZoomControlsState extends State<FloatingZoomControls>
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: AppTheme.primaryColor,
-                          fontFamily: AppTheme.primaryFontFamily,
+                          fontFamily: 'Inter',
                         ),
                       ),
                     ],
@@ -191,8 +191,8 @@ class _FloatingZoomControlsState extends State<FloatingZoomControls>
       onExit: (_) => setState(() => _hoveredButton = ''),
       child: Tooltip(
         message: tooltip,
-        textStyle: TextStyle(
-          fontFamily: AppTheme.primaryFontFamily,
+        textStyle: const TextStyle(
+          fontFamily: 'Inter',
           fontSize: 12,
           fontWeight: FontWeight.w500,
           color: Colors.white,
@@ -202,7 +202,7 @@ class _FloatingZoomControlsState extends State<FloatingZoomControls>
           borderRadius: BorderRadius.circular(8),
         ),
         child: AnimatedContainer(
-          duration: Duration(milliseconds: 200),
+          duration: const Duration(milliseconds: 200),
           width: 56,
           height: 48,
           decoration: BoxDecoration(
@@ -210,7 +210,7 @@ class _FloatingZoomControlsState extends State<FloatingZoomControls>
               ? AppTheme.primaryColor.withOpacity(0.1)
               : Colors.transparent,
             borderRadius: BorderRadius.vertical(
-              bottom: isLast ? Radius.circular(12) : Radius.zero,
+              bottom: isLast ? const Radius.circular(12) : Radius.zero,
             ),
           ),
           child: Material(
@@ -218,7 +218,7 @@ class _FloatingZoomControlsState extends State<FloatingZoomControls>
             child: InkWell(
               onTap: onPressed,
               borderRadius: BorderRadius.vertical(
-                bottom: isLast ? Radius.circular(12) : Radius.zero,
+                bottom: isLast ? const Radius.circular(12) : Radius.zero,
               ),
               child: Container(
                 child: Icon(
@@ -239,7 +239,7 @@ class _FloatingZoomControlsState extends State<FloatingZoomControls>
   Widget _buildDivider() {
     return Container(
       height: 1,
-      margin: EdgeInsets.symmetric(horizontal: 8),
+      margin: const EdgeInsets.symmetric(horizontal: 8),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
