@@ -54,7 +54,7 @@ class TreeProvider extends ChangeNotifier {
       label: _labelCounter.toString(),
     );
     
-    print('Creating new child: ${newChild}');
+    print('Creating new child: $newChild');
     
     bool success = _activeNode!.addChild(newChild);
     
@@ -81,7 +81,7 @@ class TreeProvider extends ChangeNotifier {
     }
 
     final parent = nodeToDelete.parent!;
-    print('Deleting node: ${nodeToDelete} from parent: ${parent}');
+    print('Deleting node: $nodeToDelete from parent: $parent');
     
     List<TreeNode> descendants = nodeToDelete.getAllDescendants();
     
@@ -91,7 +91,7 @@ class TreeProvider extends ChangeNotifier {
       if (_activeNode?.id == nodeToDelete.id || 
           descendants.any((desc) => desc.id == _activeNode?.id)) {
         _activeNode = parent;
-        print('Set parent as new active node: ${parent}');
+        print('Set parent as new active node: $parent');
       }
       
       _recalculateLayout();

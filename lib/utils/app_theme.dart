@@ -1,225 +1,233 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  // Modern Professional Color Palette
+  // Primary colors
   static const Color primaryColor = Color(0xFF6366F1); // Indigo
-  static const Color secondaryColor = Color(0xFF06B6D4); // Cyan
-  static const Color accentColor = Color(0xFFEC4899); // Pink
+  static const Color secondaryColor = Color(0xFF8B5CF6); // Purple
+  static const Color accentColor = Color(0xFF06B6D4); // Cyan
+  
+  // Status colors
   static const Color successColor = Color(0xFF10B981); // Emerald
   static const Color warningColor = Color(0xFFF59E0B); // Amber
   static const Color errorColor = Color(0xFFEF4444); // Red
-
-  // Background Colors
-  static const Color backgroundColor = Color(0xFFFAFAFA);
-  static const Color surfaceColor = Color(0xFFFFFFFF);
-  static const Color cardColor = Color(0xFFFFFFFF);
-
-  // Text Colors
-  static const Color textPrimary = Color(0xFF1F2937);
-  static const Color textSecondary = Color(0xFF6B7280);
-  static const Color textLight = Color(0xFF9CA3AF);
-
-  // Node Colors
-  static const Color activeNodeColor = Color(0xFF6366F1);
-  static const Color inactiveNodeColor = Color(0xFFF1F5F9);
-  static const Color nodeTextColor = Color(0xFF1F2937);
-  static const Color activeNodeTextColor = Color(0xFFFFFFFF);
-
-  // Enhanced Connection Colors
-  static const Color connectionColor = Color(0xFF8B5CF6);
-  static const Color connectionActiveColor = Color(0xFF6366F1);
-  static const Color connectionGradientStart = Color(0xFF8B5CF6);
-  static const Color connectionGradientEnd = Color(0xFF06B6D4);
-
-  // Navbar Colors
-  static const Color navbarBackground = Color(0xFFFFFFFF);
-  static const Color navbarShadow = Color(0x0A000000);
-
-  // Footer Colors
-  static const Color footerBackground = Color(0xFF1F2937);
-  static const Color footerText = Color(0xFFD1D5DB);
-
-  // Montserrat Typography System using Google Fonts
-  static String get primaryFontFamily => GoogleFonts.montserrat().fontFamily!;
-  static String get monospaceFont => GoogleFonts.jetBrainsMono().fontFamily!;
-  static String get displayFont => GoogleFonts.montserrat().fontFamily!;
-
-  // Text Styles with Montserrat
-  static TextStyle get displayLarge => GoogleFonts.montserrat(
-        fontSize: 48,
-        fontWeight: FontWeight.w800,
-        letterSpacing: -0.02,
-        height: 1.1,
-        color: textPrimary,
-      );
-
-  static TextStyle get displayMedium => GoogleFonts.montserrat(
-        fontSize: 36,
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.015,
-        height: 1.2,
-        color: textPrimary,
-      );
-
-  static TextStyle get headingLarge => GoogleFonts.montserrat(
-        fontSize: 24,
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.01,
-        height: 1.3,
-        color: textPrimary,
-      );
-
-  static TextStyle get headingMedium => GoogleFonts.montserrat(
-        fontSize: 20,
-        fontWeight: FontWeight.w600,
-        letterSpacing: -0.005,
-        height: 1.4,
-        color: textPrimary,
-      );
-
-  static TextStyle get headingSmall => GoogleFonts.montserrat(
-        fontSize: 18,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0,
-        height: 1.4,
-        color: textPrimary,
-      );
-
-  static TextStyle get bodyLarge => GoogleFonts.montserrat(
-        fontSize: 16,
-        fontWeight: FontWeight.w400,
-        letterSpacing: 0.01,
-        height: 1.6,
-        color: textPrimary,
-      );
-
-  static TextStyle get bodyMedium => GoogleFonts.montserrat(
-        fontSize: 14,
-        fontWeight: FontWeight.w400,
-        letterSpacing: 0.015,
-        height: 1.5,
-        color: textSecondary,
-      );
-
-  static TextStyle get bodySmall => GoogleFonts.montserrat(
-        fontSize: 12,
-        fontWeight: FontWeight.w400,
-        letterSpacing: 0.02,
-        height: 1.4,
-        color: textLight,
-      );
-
-  static TextStyle get labelLarge => GoogleFonts.montserrat(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.02,
-        height: 1.4,
-        color: textPrimary,
-      );
-
-  static TextStyle get labelMedium => GoogleFonts.montserrat(
-        fontSize: 12,
-        fontWeight: FontWeight.w500,
-        letterSpacing: 0.025,
-        height: 1.3,
-        color: textSecondary,
-      );
-
-  static TextStyle get codeStyle => GoogleFonts.jetBrainsMono(
-        fontSize: 12,
-        fontWeight: FontWeight.w500,
-        letterSpacing: 0.03,
-        height: 1.4,
-        color: textPrimary,
-      );
-
-  static TextStyle get buttonStyle => GoogleFonts.montserrat(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.02,
-        height: 1.2,
-      );
-
-  // Node-specific text styles
-  static TextStyle get nodeTextStyle => GoogleFonts.montserrat(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.01,
-        height: 1.2,
-        color: nodeTextColor,
-      );
-
-  static TextStyle get activeNodeTextStyle => GoogleFonts.montserrat(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.01,
-        height: 1.2,
-        color: activeNodeTextColor,
-      );
-
+  static const Color infoColor = Color(0xFF3B82F6); // Blue
+  
+  // Text colors
+  static const Color textPrimary = Color(0xFF1F2937); // Gray-800
+  static const Color textSecondary = Color(0xFF6B7280); // Gray-500
+  static const Color textTertiary = Color(0xFF9CA3AF); // Gray-400
+  
+  // Background colors
+  static const Color backgroundPrimary = Color(0xFFFFFFFF); // White
+  static const Color backgroundSecondary = Color(0xFFF9FAFB); // Gray-50
+  static const Color backgroundTertiary = Color(0xFFF3F4F6); // Gray-100
+  
+  // Border colors
+  static const Color borderPrimary = Color(0xFFE5E7EB); // Gray-200
+  static const Color borderSecondary = Color(0xFFD1D5DB); // Gray-300
+  
+  // Shadow colors
+  static const Color shadowLight = Color(0x0A000000); // Black with 4% opacity
+  static const Color shadowMedium = Color(0x14000000); // Black with 8% opacity
+  static const Color shadowDark = Color(0x1F000000); // Black with 12% opacity
+  
+  // Gradient combinations
+  static const LinearGradient primaryGradient = LinearGradient(
+    colors: [primaryColor, secondaryColor],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+  
+  static const LinearGradient successGradient = LinearGradient(
+    colors: [successColor, Color(0xFF059669)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+  
+  static const LinearGradient warningGradient = LinearGradient(
+    colors: [warningColor, Color(0xFFD97706)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+  
+  static const LinearGradient errorGradient = LinearGradient(
+    colors: [errorColor, Color(0xFFDC2626)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+  
+  // Theme data
   static ThemeData get lightTheme {
     return ThemeData(
-      fontFamily: GoogleFonts.montserrat().fontFamily,
-      primarySwatch: MaterialColor(0xFF6366F1, {
-        50: Color(0xFFEEF2FF),
-        100: Color(0xFFE0E7FF),
-        200: Color(0xFFC7D2FE),
-        300: Color(0xFFA5B4FC),
-        400: Color(0xFF818CF8),
-        500: Color(0xFF6366F1),
-        600: Color(0xFF4F46E5),
-        700: Color(0xFF4338CA),
-        800: Color(0xFF3730A3),
-        900: Color(0xFF312E81),
-      }),
-      scaffoldBackgroundColor: backgroundColor,
-      visualDensity: VisualDensity.adaptivePlatformDensity,
-
-      // Enhanced Typography Theme with Montserrat
-      textTheme: TextTheme(
-        displayLarge: displayLarge,
-        displayMedium: displayMedium,
-        headlineLarge: headingLarge,
-        headlineMedium: headingMedium,
-        headlineSmall: headingSmall,
-        bodyLarge: bodyLarge,
-        bodyMedium: bodyMedium,
-        bodySmall: bodySmall,
-        labelLarge: labelLarge,
-        labelMedium: labelMedium,
+      useMaterial3: true,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: primaryColor,
+        brightness: Brightness.light,
       ),
-
-      appBarTheme: AppBarTheme(
-        elevation: 0,
-        backgroundColor: navbarBackground,
+      fontFamily: 'Inter',
+      
+      // AppBar theme
+      appBarTheme: const AppBarTheme(
+        backgroundColor: backgroundPrimary,
         foregroundColor: textPrimary,
-        titleTextStyle: headingMedium.copyWith(
-          fontWeight: FontWeight.w700,
+        elevation: 0,
+        centerTitle: true,
+        titleTextStyle: TextStyle(
+          color: textPrimary,
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
         ),
       ),
-
+      
+      // Elevated button theme
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: primaryColor,
           foregroundColor: Colors.white,
-          elevation: 0,
-          padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-          textStyle: buttonStyle,
+          elevation: 2,
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
           ),
+          textStyle: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
-
+      
+      // Text button theme
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: primaryColor,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(6),
+          ),
+          textStyle: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+      
+      // Input decoration theme
+      inputDecorationTheme: InputDecorationTheme(
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: borderPrimary),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: borderPrimary),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: primaryColor, width: 2),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: errorColor),
+        ),
+        filled: true,
+        fillColor: backgroundSecondary,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      ),
+      
+      // Card theme
       cardTheme: CardThemeData(
-        elevation: 0,
+        color: backgroundPrimary,
+        elevation: 4,
+        shadowColor: shadowMedium,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          side: BorderSide(color: Color(0xFFE5E7EB), width: 1),
         ),
-        color: cardColor,
+      ),
+      
+      // Dialog theme
+      dialogTheme: DialogThemeData(
+        backgroundColor: backgroundPrimary,
+        elevation: 8,
+        shadowColor: shadowDark,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+      ),
+      
+      // Bottom sheet theme
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: backgroundPrimary,
+        elevation: 8,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(20),
+            topRight: Radius.circular(20),
+          ),
+        ),
+      ),
+      
+      // Snack bar theme
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: textPrimary,
+        contentTextStyle: const TextStyle(
+          color: Colors.white,
+          fontSize: 14,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+        ),
+        behavior: SnackBarBehavior.floating,
       ),
     );
   }
+  
+  // Text styles
+  static const TextStyle heading1 = TextStyle(
+    fontSize: 32,
+    fontWeight: FontWeight.w800,
+    color: textPrimary,
+    height: 1.2,
+  );
+  
+  static const TextStyle heading2 = TextStyle(
+    fontSize: 24,
+    fontWeight: FontWeight.w700,
+    color: textPrimary,
+    height: 1.3,
+  );
+  
+  static const TextStyle heading3 = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w600,
+    color: textPrimary,
+    height: 1.4,
+  );
+  
+  static const TextStyle bodyLarge = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w400,
+    color: textPrimary,
+    height: 1.5,
+  );
+  
+  static const TextStyle bodyMedium = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w400,
+    color: textPrimary,
+    height: 1.5,
+  );
+  
+  static const TextStyle bodySmall = TextStyle(
+    fontSize: 12,
+    fontWeight: FontWeight.w400,
+    color: textSecondary,
+    height: 1.4,
+  );
+  
+  static const TextStyle caption = TextStyle(
+    fontSize: 10,
+    fontWeight: FontWeight.w500,
+    color: textTertiary,
+    height: 1.3,
+  );
 }

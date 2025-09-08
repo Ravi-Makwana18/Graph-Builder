@@ -63,7 +63,7 @@ class TreeNode {
     child._parent = this;
     _children.add(child);
 
-    logger.i('Added child ${child.label} (ID: ${child.id}) to parent ${this.label} (ID: ${this.id})');
+    logger.i('Added child ${child.label} (ID: ${child.id}) to parent ${label} (ID: ${id})');
     return true;
   }
 
@@ -72,7 +72,7 @@ class TreeNode {
     if (_children.contains(child)) {
       _children.remove(child);
       child._parent = null;
-      logger.i('Removed child ${child.label} (ID: ${child.id}) from parent ${this.label} (ID: ${this.id})');
+      logger.i('Removed child ${child.label} (ID: ${child.id}) from parent ${label} (ID: ${id})');
       return true;
     }
     return false;
@@ -102,7 +102,7 @@ class TreeNode {
 
   // Find node by ID in this subtree
   TreeNode? findNodeById(String nodeId) {
-    if (this.id == nodeId) return this;
+    if (id == nodeId) return this;
 
     for (TreeNode child in _children) {
       TreeNode? found = child.findNodeById(nodeId);
@@ -120,11 +120,11 @@ class TreeNode {
 
   bool _validateTreeStructure(Set<String> visitedIds) {
     // Check for duplicate IDs
-    if (visitedIds.contains(this.id)) {
-      logger.e('Duplicate node ID found: ${this.id}');
+    if (visitedIds.contains(id)) {
+      logger.e('Duplicate node ID found: ${id}');
       return false;
     }
-    visitedIds.add(this.id);
+    visitedIds.add(id);
 
     // Validate all children
     for (TreeNode child in _children) {
@@ -146,11 +146,11 @@ class TreeNode {
   // Create a deep copy with new IDs
   TreeNode copyWithNewIds() {
     TreeNode newNode = TreeNode(
-      label: this.label,
-      x: this.x,
-      y: this.y,
-      scale: this.scale,
-      opacity: this.opacity,
+      label: label,
+      x: x,
+      y: y,
+      scale: scale,
+      opacity: opacity,
     );
 
     for (TreeNode child in _children) {
@@ -163,7 +163,7 @@ class TreeNode {
   // Debug method to print tree structure
   void printTree([int indent = 0]) {
     String indentStr = '  ' * indent;
-    logger.d('${indentStr}Node: ${this.label} (ID: ${this.id.substring(0, 8)}...) - Children: ${_children.length}');
+    logger.d('${indentStr}Node: ${label} (ID: ${id.substring(0, 8)}...) - Children: ${_children.length}');
 
     for (TreeNode child in _children) {
       child.printTree(indent + 1);
