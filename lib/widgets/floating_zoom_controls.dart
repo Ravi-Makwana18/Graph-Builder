@@ -14,7 +14,7 @@ class FloatingZoomControls extends StatefulWidget {
   final bool isTablet;
 
   const FloatingZoomControls({
-    Key? key,
+    super.key,
     required this.currentScale,
     required this.minScale,
     required this.maxScale,
@@ -24,7 +24,7 @@ class FloatingZoomControls extends StatefulWidget {
     required this.onFitToScreen,
     this.isMobile = false,
     this.isTablet = false,
-  }) : super(key: key);
+  });
 
   @override
   State<FloatingZoomControls> createState() => _FloatingZoomControlsState();
@@ -45,7 +45,7 @@ class _FloatingZoomControlsState extends State<FloatingZoomControls>
     );
     
     _slideAnimation = Tween<Offset>(
-      begin: Offset(1.2, 0),
+      begin: const Offset(1.2, 0),
       end: Offset.zero,
     ).animate(CurvedAnimation(
       parent: _slideController,
@@ -93,7 +93,7 @@ class _FloatingZoomControlsState extends State<FloatingZoomControls>
             BoxShadow(
               color: AppTheme.primaryColor.withOpacity(0.1),
               blurRadius: widget.isMobile ? 20 : 30,
-              offset: Offset(0, 5),
+              offset: const Offset(0, 5),
             ),
           ],
         ),
@@ -126,14 +126,14 @@ class _FloatingZoomControlsState extends State<FloatingZoomControls>
                         size: widget.isMobile ? 12 : 14,
                         color: AppTheme.primaryColor,
                       ),
-                      SizedBox(width: 6),
+                      const SizedBox(width: 6),
                       Text(
                         'Zoom',
                         style: TextStyle(
                           fontSize: widget.isMobile ? 10 : 12,
                           fontWeight: FontWeight.w600,
                           color: AppTheme.primaryColor,
-                          fontFamily: AppTheme.primaryFontFamily,
+                          fontFamily: 'Inter',
                         ),
                       ),
                     ],
@@ -207,7 +207,7 @@ class _FloatingZoomControlsState extends State<FloatingZoomControls>
       child: Tooltip(
         message: tooltip,
         textStyle: TextStyle(
-          fontFamily: AppTheme.primaryFontFamily,
+          fontFamily: 'Inter',
           fontSize: widget.isMobile ? 10 : 12,
           fontWeight: FontWeight.w500,
           color: Colors.white,
@@ -217,7 +217,7 @@ class _FloatingZoomControlsState extends State<FloatingZoomControls>
           borderRadius: BorderRadius.circular(8),
         ),
         child: AnimatedContainer(
-          duration: Duration(milliseconds: 200),
+          duration: const Duration(milliseconds: 200),
           width: size,
           height: size - 8,
           decoration: BoxDecoration(
