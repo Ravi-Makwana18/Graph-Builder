@@ -5,7 +5,7 @@ import '../utils/app_theme.dart';
 
 class ModernNavbar extends StatefulWidget {
   final ScrollController scrollController;
-  
+
   const ModernNavbar({
     super.key,
     required this.scrollController,
@@ -17,19 +17,19 @@ class ModernNavbar extends StatefulWidget {
 
 class _ModernNavbarState extends State<ModernNavbar> {
   bool _isScrolled = false;
-  
+
   @override
   void initState() {
     super.initState();
     widget.scrollController.addListener(_onScroll);
   }
-  
+
   @override
   void dispose() {
     widget.scrollController.removeListener(_onScroll);
     super.dispose();
   }
-  
+
   void _onScroll() {
     final isScrolled = widget.scrollController.offset > 20;
     if (_isScrolled != isScrolled) {
@@ -46,24 +46,22 @@ class _ModernNavbarState extends State<ModernNavbar> {
     final isSmall = screenWidth < 600;
     final isTablet = screenWidth >= 600 && screenWidth < 1024;
     final isDesktop = screenWidth >= 1024;
-    
+
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeInOut,
       height: isVerySmall ? 60 : (isSmall ? 65 : (isTablet ? 70 : 75)),
       decoration: BoxDecoration(
-        color: _isScrolled 
-          ? Colors.white.withOpacity(0.95)
-          : Colors.white,
+        color: _isScrolled ? Colors.white.withOpacity(0.95) : Colors.white,
         boxShadow: _isScrolled
-          ? [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.1),
-                blurRadius: 20,
-                offset: const Offset(0, 2),
-              ),
-            ]
-          : [],
+            ? [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.1),
+                  blurRadius: 20,
+                  offset: const Offset(0, 2),
+                ),
+              ]
+            : [],
         border: Border(
           bottom: BorderSide(
             color: AppTheme.primaryColor.withOpacity(_isScrolled ? 0.1 : 0.05),
@@ -88,19 +86,19 @@ class _ModernNavbarState extends State<ModernNavbar> {
   Widget _buildMobileNavbar() {
     final screenWidth = MediaQuery.of(context).size.width;
     final isVerySmall = screenWidth < 320;
-    
+
     return Row(
       children: [
         // Logo Section
         Expanded(
           child: _buildLogo(isVerySmall),
         ),
-        
+
         // GitHub Button (Mobile)
         _buildGitHubButton(true, isVerySmall),
-        
+
         const SizedBox(width: 8),
-        
+
         // Menu Button
         _buildMenuButton(isVerySmall),
       ],
@@ -110,14 +108,14 @@ class _ModernNavbarState extends State<ModernNavbar> {
   Widget _buildDesktopNavbar() {
     final screenWidth = MediaQuery.of(context).size.width;
     final isTablet = screenWidth >= 600 && screenWidth < 1024;
-    
+
     return Row(
       children: [
         // Logo Section
         _buildLogo(false),
-        
+
         const Spacer(),
-        
+
         // Navigation Items
         if (!isTablet) ...[
           _buildNavItem('Features', () => _scrollToSection(1)),
@@ -127,7 +125,7 @@ class _ModernNavbarState extends State<ModernNavbar> {
           _buildNavItem('Tech Stack', () => _scrollToSection(3)),
           const SizedBox(width: 32),
         ],
-        
+
         // GitHub Button (Desktop)
         _buildGitHubButton(false, false),
       ],
@@ -164,9 +162,7 @@ class _ModernNavbarState extends State<ModernNavbar> {
             size: isVerySmall ? 16 : 20,
           ),
         ),
-        
         const SizedBox(width: 8),
-        
         Flexible(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -220,11 +216,13 @@ class _ModernNavbarState extends State<ModernNavbar> {
   Widget _buildGitHubButton(bool isMobile, bool isVerySmall) {
     return Material(
       elevation: 4,
-      borderRadius: BorderRadius.circular(isVerySmall ? 8 : (isMobile ? 10 : 12)),
+      borderRadius:
+          BorderRadius.circular(isVerySmall ? 8 : (isMobile ? 10 : 12)),
       shadowColor: AppTheme.textPrimary.withOpacity(0.2),
       child: InkWell(
         onTap: _openGitHubRepository,
-        borderRadius: BorderRadius.circular(isVerySmall ? 8 : (isMobile ? 10 : 12)),
+        borderRadius:
+            BorderRadius.circular(isVerySmall ? 8 : (isMobile ? 10 : 12)),
         child: Container(
           padding: EdgeInsets.symmetric(
             horizontal: isVerySmall ? 8 : (isMobile ? 10 : 12),
@@ -239,7 +237,8 @@ class _ModernNavbarState extends State<ModernNavbar> {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
-            borderRadius: BorderRadius.circular(isVerySmall ? 8 : (isMobile ? 10 : 12)),
+            borderRadius:
+                BorderRadius.circular(isVerySmall ? 8 : (isMobile ? 10 : 12)),
             border: Border.all(
               color: Colors.white.withOpacity(0.2),
               width: 1,
@@ -253,7 +252,6 @@ class _ModernNavbarState extends State<ModernNavbar> {
                 color: Colors.white,
                 size: isVerySmall ? 12 : (isMobile ? 14 : 16),
               ),
-              
               if (!isVerySmall) ...[
                 const SizedBox(width: 6),
                 Text(
@@ -301,7 +299,7 @@ class _ModernNavbarState extends State<ModernNavbar> {
   // Open GitHub Repository - Direct link to Graph-Builder
   void _openGitHubRepository() async {
     const url = 'https://github.com/Ravi-Makwana18/Graph-Builder';
-    
+
     try {
       final uri = Uri.parse(url);
       if (await canLaunchUrl(uri)) {
@@ -322,7 +320,6 @@ class _ModernNavbarState extends State<ModernNavbar> {
   }
 
   void _showMobileMenu() {
-    
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -349,14 +346,15 @@ class _ModernNavbarState extends State<ModernNavbar> {
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
-              
+
               // Menu items
               _buildMobileMenuItem('🎮 Features', () => _scrollToSection(1)),
-              _buildMobileMenuItem('👨‍💻 About Developer', () => _scrollToSection(2)),
+              _buildMobileMenuItem(
+                  '👨‍💻 About Developer', () => _scrollToSection(2)),
               _buildMobileMenuItem('🛠️ Tech Stack', () => _scrollToSection(3)),
-              
+
               const SizedBox(height: 12),
-              
+
               // GitHub Link
               Container(
                 width: double.infinity,
@@ -378,7 +376,7 @@ class _ModernNavbarState extends State<ModernNavbar> {
                   ),
                 ),
               ),
-              
+
               const SizedBox(height: 20),
             ],
           ),
@@ -408,7 +406,7 @@ class _ModernNavbarState extends State<ModernNavbar> {
   void _scrollToSection(int section) {
     // Calculate scroll positions based on your layout
     double targetOffset = 0;
-    
+
     switch (section) {
       case 1: // Features
         targetOffset = MediaQuery.of(context).size.height * 1.2;
@@ -420,7 +418,7 @@ class _ModernNavbarState extends State<ModernNavbar> {
         targetOffset = MediaQuery.of(context).size.height * 2.5;
         break;
     }
-    
+
     widget.scrollController.animateTo(
       targetOffset,
       duration: const Duration(milliseconds: 800),
@@ -460,7 +458,7 @@ class _ModernNavbarState extends State<ModernNavbar> {
       ),
     );
   }
-  
+
   Future<bool> canLaunchUrl(Uri uri) async {
     return await url_launcher.canLaunchUrl(uri);
   }
