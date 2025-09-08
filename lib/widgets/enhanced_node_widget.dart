@@ -13,7 +13,7 @@ class EnhancedNodeWidget extends StatefulWidget {
   final VoidCallback onLongPress;
 
   const EnhancedNodeWidget({
-    Key? key,
+    super.key,
     required this.node,
     required this.isActive,
     required this.scale,
@@ -21,7 +21,7 @@ class EnhancedNodeWidget extends StatefulWidget {
     this.isTablet = false,
     required this.onTap,
     required this.onLongPress,
-  }) : super(key: key);
+  });
 
   @override
   State<EnhancedNodeWidget> createState() => _EnhancedNodeWidgetState();
@@ -132,7 +132,7 @@ class _EnhancedNodeWidgetState extends State<EnhancedNodeWidget>
                   height: adjustedSize,
                   decoration: BoxDecoration(
                     gradient: widget.isActive
-                        ? LinearGradient(
+                        ? const LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
@@ -141,7 +141,7 @@ class _EnhancedNodeWidgetState extends State<EnhancedNodeWidget>
                             ],
                             stops: [0.0, 1.0],
                           )
-                        : LinearGradient(
+                        : const LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
@@ -183,7 +183,7 @@ class _EnhancedNodeWidgetState extends State<EnhancedNodeWidget>
                             0.3 * (_glowAnimation.value + (widget.isActive ? 0.5 : 0))
                           ),
                           blurRadius: 25.0,
-                          offset: Offset(0, 0),
+                          offset: const Offset(0, 0),
                           spreadRadius: 3,
                         ),
                       // Inner highlight
@@ -192,7 +192,7 @@ class _EnhancedNodeWidgetState extends State<EnhancedNodeWidget>
                           widget.isActive ? 0.3 : 0.8
                         ),
                         blurRadius: widget.isMobile ? 6.0 : 8.0,
-                        offset: Offset(-2, -2),
+                        offset: const Offset(-2, -2),
                         spreadRadius: -4,
                       ),
                     ],
@@ -228,7 +228,7 @@ class _EnhancedNodeWidgetState extends State<EnhancedNodeWidget>
                                   ? [
                                       Shadow(
                                         color: Colors.black.withOpacity(0.3),
-                                        offset: Offset(1, 1),
+                                        offset: const Offset(1, 1),
                                         blurRadius: 2,
                                       ),
                                     ]
