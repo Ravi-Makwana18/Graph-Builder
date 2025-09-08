@@ -10,7 +10,7 @@ import '../widgets/floating_zoom_controls.dart';
 import '../utils/app_theme.dart';
 
 class TreeCanvas extends StatefulWidget {
-  const TreeCanvas({Key? key}) : super(key: key);
+  const TreeCanvas({super.key});
 
   @override
   State<TreeCanvas> createState() => _TreeCanvasState();
@@ -34,7 +34,7 @@ class _TreeCanvasState extends State<TreeCanvas>
     
     // Initialize grid animation
     _gridAnimationController = AnimationController(
-      duration: Duration(milliseconds: 1500),
+      duration: const Duration(milliseconds: 1500),
       vsync: this,
     );
     _gridOpacityAnimation = Tween<double>(
@@ -123,7 +123,7 @@ class _TreeCanvasState extends State<TreeCanvas>
                         scaleEnabled: true,
                         constrained: false,
                         clipBehavior: Clip.none,
-                        child: Container(
+                        child: SizedBox(
                           width: math.max(constraints.maxWidth * (isMobile ? 2 : 3), isMobile ? 1200 : 2400),
                           height: math.max(constraints.maxHeight * 2, isMobile ? 800 : 1200),
                           child: Stack(
@@ -205,7 +205,7 @@ class _TreeCanvasState extends State<TreeCanvas>
       animation: _gridOpacityAnimation,
       builder: (context, child) {
         return Container(
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -240,7 +240,7 @@ class _TreeCanvasState extends State<TreeCanvas>
           BoxShadow(
             color: Colors.black.withOpacity(0.1),
             blurRadius: 10,
-            offset: Offset(0, 4),
+            offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -264,7 +264,7 @@ class _TreeCanvasState extends State<TreeCanvas>
         onTap: onPressed,
         borderRadius: BorderRadius.circular(20),
         child: Container(
-          padding: EdgeInsets.all(12),
+          padding: const EdgeInsets.all(12),
           child: Icon(
             icon,
             size: 20,
@@ -309,14 +309,14 @@ class _TreeCanvasState extends State<TreeCanvas>
             color: Colors.white,
             size: isMobile ? 14 : 16,
           ),
-          SizedBox(width: 6),
+          const SizedBox(width: 6),
           Text(
             '${(_currentScale * 100).round()}%',
             style: TextStyle(
               color: Colors.white,
               fontSize: isMobile ? 11 : 13,
               fontWeight: FontWeight.w700,
-              fontFamily: AppTheme.primaryFontFamily,
+              fontFamily: 'Inter',
               letterSpacing: 0.5,
             ),
           ),
@@ -359,14 +359,14 @@ class _TreeCanvasState extends State<TreeCanvas>
             color: Colors.white,
             size: isTablet ? 14 : 16,
           ),
-          SizedBox(width: 6),
+          const SizedBox(width: 6),
           Text(
             isTablet ? 'Tap • Pinch • Drag' : 'Click nodes • Scroll to zoom • Drag to pan',
             style: TextStyle(
               color: Colors.white,
               fontSize: isTablet ? 11 : 12,
               fontWeight: FontWeight.w600,
-              fontFamily: AppTheme.primaryFontFamily,
+              fontFamily: 'Inter',
               letterSpacing: 0.3,
             ),
           ),
@@ -437,7 +437,7 @@ class _TreeCanvasState extends State<TreeCanvas>
       end: targetMatrix,
     ).animate(CurvedAnimation(
       parent: AnimationController(
-        duration: Duration(milliseconds: 400),
+        duration: const Duration(milliseconds: 400),
         vsync: this,
       )..forward(),
       curve: Curves.easeInOut,
@@ -479,7 +479,7 @@ class _TreeCanvasState extends State<TreeCanvas>
         padding: EdgeInsets.all(isMobile ? 20 : 28),
         margin: EdgeInsets.symmetric(horizontal: isMobile ? 16 : 0),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
+          gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
@@ -517,7 +517,7 @@ class _TreeCanvasState extends State<TreeCanvas>
                   BoxShadow(
                     color: AppTheme.accentColor.withOpacity(0.4),
                     blurRadius: 15,
-                    offset: Offset(0, 8),
+                    offset: const Offset(0, 8),
                   ),
                 ],
               ),
@@ -533,8 +533,8 @@ class _TreeCanvasState extends State<TreeCanvas>
             Text(
               'Delete Node?',
               style: isMobile 
-                ? AppTheme.headingMedium.copyWith(fontWeight: FontWeight.w800)
-                : AppTheme.headingLarge.copyWith(fontWeight: FontWeight.w800),
+                ? AppTheme.heading3.copyWith(fontWeight: FontWeight.w800)
+                : AppTheme.heading2.copyWith(fontWeight: FontWeight.w800),
             ),
             
             SizedBox(height: isMobile ? 8 : 12),
@@ -548,9 +548,9 @@ class _TreeCanvasState extends State<TreeCanvas>
             ),
             
             if (node.children.isNotEmpty) ...[
-              SizedBox(height: 8),
+              const SizedBox(height: 8),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   color: AppTheme.accentColor.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
@@ -584,7 +584,7 @@ class _TreeCanvasState extends State<TreeCanvas>
                     ),
                     child: Text(
                       'Cancel',
-                      style: AppTheme.buttonStyle.copyWith(
+                      style: AppTheme.bodyMedium.copyWith(
                         color: AppTheme.textSecondary,
                         fontWeight: FontWeight.w600,
                       ),
@@ -612,8 +612,9 @@ class _TreeCanvasState extends State<TreeCanvas>
                     ),
                     child: Text(
                       'Delete',
-                      style: AppTheme.buttonStyle.copyWith(
+                      style: AppTheme.bodyMedium.copyWith(
                         fontWeight: FontWeight.w700,
+                        color: Colors.white,
                       ),
                     ),
                   ),
@@ -759,8 +760,8 @@ class ResponsiveTreeConnectionPainter extends CustomPainter {
           AppTheme.secondaryColor.withOpacity(0.9),
         ]
       : [
-          AppTheme.connectionColor.withOpacity(0.8),
-          AppTheme.connectionColor.withOpacity(0.6),
+          AppTheme.primaryColor.withOpacity(0.8),
+          AppTheme.primaryColor.withOpacity(0.6),
           AppTheme.primaryColor.withOpacity(0.4),
         ];
     
@@ -773,7 +774,7 @@ class ResponsiveTreeConnectionPainter extends CustomPainter {
         colors: gradientColors,
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        stops: [0.0, 0.5, 1.0],
+        stops: const [0.0, 0.5, 1.0],
       ).createShader(Rect.fromPoints(startPoint, endPoint))
       ..strokeWidth = strokeWidth
       ..style = PaintingStyle.stroke
@@ -783,7 +784,7 @@ class ResponsiveTreeConnectionPainter extends CustomPainter {
     final glowPaint = Paint()
       ..color = isActive 
         ? AppTheme.primaryColor.withOpacity(isMobile ? 0.1 : 0.15)
-        : AppTheme.connectionColor.withOpacity(isMobile ? 0.05 : 0.08)
+        : AppTheme.primaryColor.withOpacity(isMobile ? 0.05 : 0.08)
       ..strokeWidth = strokeWidth + (isMobile ? 4 : 6)
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
@@ -824,7 +825,7 @@ class ResponsiveTreeConnectionPainter extends CustomPainter {
     final glowPaint = Paint()
       ..color = isActive 
         ? AppTheme.primaryColor.withOpacity(isMobile ? 0.2 : 0.3)
-        : AppTheme.connectionColor.withOpacity(isMobile ? 0.15 : 0.2)
+        : AppTheme.primaryColor.withOpacity(isMobile ? 0.15 : 0.2)
       ..style = PaintingStyle.fill
       ..maskFilter = MaskFilter.blur(BlurStyle.normal, isMobile ? 2 : 3);
     
@@ -832,8 +833,8 @@ class ResponsiveTreeConnectionPainter extends CustomPainter {
       ..shader = RadialGradient(
         colors: isActive 
           ? [AppTheme.primaryColor, AppTheme.primaryColor.withOpacity(0.8)]
-          : [AppTheme.connectionColor, AppTheme.connectionColor.withOpacity(0.7)],
-        stops: [0.0, 1.0],
+          : [AppTheme.primaryColor, AppTheme.primaryColor.withOpacity(0.7)],
+        stops: const [0.0, 1.0],
       ).createShader(Rect.fromCircle(center: start, radius: 4))
       ..style = PaintingStyle.fill;
     
