@@ -2,16 +2,18 @@ import 'package:flutter/material.dart';
 import '../utils/app_theme.dart';
 
 class ModernFooter extends StatelessWidget {
+  const ModernFooter({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 48, horizontal: 24),
-      decoration: BoxDecoration(
-        color: AppTheme.footerBackground,
+      padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 24),
+      decoration: const BoxDecoration(
+        color: AppTheme.textPrimary,
       ),
       child: Center(
         child: Container(
-          constraints: BoxConstraints(maxWidth: 1200),
+          constraints: const BoxConstraints(maxWidth: 1200),
           child: Column(
             children: [
               // Main Footer Content
@@ -27,21 +29,21 @@ class ModernFooter extends StatelessWidget {
                         Row(
                           children: [
                             Container(
-                              padding: EdgeInsets.all(8),
+                              padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
-                                gradient: LinearGradient(
+                                gradient: const LinearGradient(
                                   colors: [AppTheme.primaryColor, AppTheme.secondaryColor],
                                 ),
                                 borderRadius: BorderRadius.circular(8),
                               ),
-                              child: Icon(
+                              child: const Icon(
                                 Icons.account_tree,
                                 color: Colors.white,
                                 size: 20,
                               ),
                             ),
-                            SizedBox(width: 12),
-                            Text(
+                            const SizedBox(width: 12),
+                            const Text(
                               'Tree Visualizer',
                               style: TextStyle(
                                 fontSize: 18,
@@ -51,12 +53,12 @@ class ModernFooter extends StatelessWidget {
                             ),
                           ],
                         ),
-                        SizedBox(height: 16),
-                        Text(
+                        const SizedBox(height: 16),
+                        const Text(
                           'An interactive tool for building and visualizing tree data structures. Perfect for education, prototyping, and algorithm development.',
                           style: TextStyle(
                             fontSize: 14,
-                            color: AppTheme.footerText,
+                            color: AppTheme.textSecondary,
                             height: 1.6,
                           ),
                         ),
@@ -64,14 +66,14 @@ class ModernFooter extends StatelessWidget {
                     ),
                   ),
                   
-                  SizedBox(width: 48),
+                  const SizedBox(width: 48),
                   
                   // Quick Links
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        const Text(
                           'Quick Links',
                           style: TextStyle(
                             fontSize: 16,
@@ -79,7 +81,7 @@ class ModernFooter extends StatelessWidget {
                             color: Colors.white,
                           ),
                         ),
-                        SizedBox(height: 16),
+                        const SizedBox(height: 16),
                         _buildFooterLink('Features'),
                         _buildFooterLink('Documentation'),
                         _buildFooterLink('Examples'),
@@ -93,7 +95,7 @@ class ModernFooter extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        const Text(
                           'Developer',
                           style: TextStyle(
                             fontSize: 16,
@@ -101,7 +103,7 @@ class ModernFooter extends StatelessWidget {
                             color: Colors.white,
                           ),
                         ),
-                        SizedBox(height: 16),
+                        const SizedBox(height: 16),
                         _buildFooterLink('Ravi Makwana'),
                         _buildFooterLink('Portfolio'),
                         _buildFooterLink('Other Projects'),
@@ -115,7 +117,7 @@ class ModernFooter extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        const Text(
                           'Built With',
                           style: TextStyle(
                             fontSize: 16,
@@ -123,7 +125,7 @@ class ModernFooter extends StatelessWidget {
                             color: Colors.white,
                           ),
                         ),
-                        SizedBox(height: 16),
+                        const SizedBox(height: 16),
                         _buildTechBadge('Flutter'),
                         _buildTechBadge('Dart'),
                         _buildTechBadge('Custom Paint'),
@@ -134,28 +136,28 @@ class ModernFooter extends StatelessWidget {
                 ],
               ),
               
-              SizedBox(height: 32),
-              Divider(color: AppTheme.footerText.withOpacity(0.2)),
-              SizedBox(height: 24),
+              const SizedBox(height: 32),
+              Divider(color: AppTheme.textSecondary.withOpacity(0.2)),
+              const SizedBox(height: 24),
               
               // Bottom Footer
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
+                  const Text(
                     '© 2025 Ravi Makwana. All rights reserved.',
                     style: TextStyle(
                       fontSize: 14,
-                      color: AppTheme.footerText,
+                      color: AppTheme.textSecondary,
                     ),
                   ),
                   
                   Row(
                     children: [
                       _buildSocialIcon(Icons.code, 'GitHub'),
-                      SizedBox(width: 12),
+                      const SizedBox(width: 12),
                       _buildSocialIcon(Icons.link, 'Portfolio'),
-                      SizedBox(width: 12),
+                      const SizedBox(width: 12),
                       _buildSocialIcon(Icons.email, 'Contact'),
                     ],
                   ),
@@ -170,16 +172,16 @@ class ModernFooter extends StatelessWidget {
 
   Widget _buildFooterLink(String text) {
     return Padding(
-      padding: EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: 8),
       child: InkWell(
         onTap: () {
           // Add navigation logic
         },
         child: Text(
           text,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 14,
-            color: AppTheme.footerText,
+            color: AppTheme.textSecondary,
           ),
         ),
       ),
@@ -188,8 +190,8 @@ class ModernFooter extends StatelessWidget {
 
   Widget _buildTechBadge(String tech) {
     return Container(
-      margin: EdgeInsets.only(bottom: 8),
-      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: AppTheme.primaryColor.withOpacity(0.2),
         borderRadius: BorderRadius.circular(12),
@@ -216,14 +218,14 @@ class ModernFooter extends StatelessWidget {
           // Add social link logic
         },
         child: Container(
-          padding: EdgeInsets.all(8),
+          padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
             color: Colors.white.withOpacity(0.1),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Icon(
             icon,
-            color: AppTheme.footerText,
+            color: AppTheme.textSecondary,
             size: 20,
           ),
         ),
