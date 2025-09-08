@@ -1,14 +1,15 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dynamic_tree_visualizer/main.dart';
 
 void main() {
-  testWidgets('Tree visualizer smoke test', (WidgetTester tester) async {
+  testWidgets('Tree visualizer app starts without errors',
+      (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(MyApp());
+    await tester.pumpWidget(const GraphBuilderApp());
 
-    // Verify that the app starts with a root node.
-    expect(find.text('Dynamic Tree Visualizer 🌳'), findsOneWidget);
-    
-    // You can add more specific tests here
+    // Verify that the app starts without crashing and has a MaterialApp
+    expect(find.byType(MaterialApp), findsOneWidget);
+    expect(find.byType(Scaffold), findsOneWidget);
   });
 }
