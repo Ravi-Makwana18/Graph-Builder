@@ -209,7 +209,7 @@ class _HeroSectionState extends State<HeroSection>
             Text(
               'Dynamic Tree Visualizer',
               textAlign: TextAlign.center,
-              style: AppTheme.headingLarge.copyWith(
+              style: AppTheme.heading1.copyWith(
                 fontWeight: FontWeight.w800,
                 fontSize: isVerySmall ? 18 : (isSmall ? 20 : (size.width < 1024 ? 24 : 28)),
               ),
@@ -219,7 +219,7 @@ class _HeroSectionState extends State<HeroSection>
               'Interactive Data Structure Builder',
               textAlign: TextAlign.center,
               style: AppTheme.bodyMedium.copyWith(
-                color: AppTheme.textLight,
+                color: AppTheme.textSecondary,
                 fontWeight: FontWeight.w500,
                 fontSize: isVerySmall ? 12 : (isSmall ? 13 : 14),
               ),
@@ -242,7 +242,7 @@ class _HeroSectionState extends State<HeroSection>
       child: Text(
         'Build & Visualize Tree Structures',
         textAlign: TextAlign.center,
-        style: AppTheme.displayLarge.copyWith(
+        style: AppTheme.heading1.copyWith(
           fontSize: isVerySmall ? 26 : (isSmall ? 30 : (size.width < 768 ? 34 : (size.width < 1024 ? 40 : 48))),
           fontWeight: FontWeight.w800,
           height: 1.1,
@@ -461,7 +461,7 @@ class _HeroSectionState extends State<HeroSection>
           const SizedBox(height: 8),
           Text(
             title,
-            style: AppTheme.labelLarge.copyWith(
+            style: AppTheme.bodyMedium.copyWith(
               fontWeight: FontWeight.w700,
               fontSize: isTablet ? 12 : 14,
             ),
