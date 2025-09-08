@@ -11,13 +11,13 @@ class EnhancedNodeWidget extends StatefulWidget {
   final VoidCallback onLongPress;
 
   const EnhancedNodeWidget({
-    Key? key,
+    super.key,
     required this.node,
     required this.isActive,
     required this.scale,
     required this.onTap,
     required this.onLongPress,
-  }) : super(key: key);
+  });
 
   @override
   State<EnhancedNodeWidget> createState() => _EnhancedNodeWidgetState();
@@ -37,12 +37,12 @@ class _EnhancedNodeWidgetState extends State<EnhancedNodeWidget>
     super.initState();
     
     _hoverController = AnimationController(
-      duration: Duration(milliseconds: 250),
+      duration: const Duration(milliseconds: 250),
       vsync: this,
     );
     
     _pulseController = AnimationController(
-      duration: Duration(milliseconds: 2000),
+      duration: const Duration(milliseconds: 2000),
       vsync: this,
     );
 
@@ -95,7 +95,7 @@ class _EnhancedNodeWidgetState extends State<EnhancedNodeWidget>
 
   @override
   Widget build(BuildContext context) {
-    final size = 80.0;
+    const size = 80.0;
     final adjustedSize = size * (0.8 + 0.2 * widget.scale).clamp(0.6, 1.2);
     
     return Positioned(
@@ -127,7 +127,7 @@ class _EnhancedNodeWidgetState extends State<EnhancedNodeWidget>
                   height: adjustedSize,
                   decoration: BoxDecoration(
                     gradient: widget.isActive
-                        ? LinearGradient(
+                        ? const LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
@@ -136,7 +136,7 @@ class _EnhancedNodeWidgetState extends State<EnhancedNodeWidget>
                             ],
                             stops: [0.0, 1.0],
                           )
-                        : LinearGradient(
+                        : const LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
@@ -168,7 +168,7 @@ class _EnhancedNodeWidgetState extends State<EnhancedNodeWidget>
                             0.3 * (_glowAnimation.value + (widget.isActive ? 0.5 : 0))
                           ),
                           blurRadius: 25.0,
-                          offset: Offset(0, 0),
+                          offset: const Offset(0, 0),
                           spreadRadius: 3,
                         ),
                       // Inner highlight
@@ -177,7 +177,7 @@ class _EnhancedNodeWidgetState extends State<EnhancedNodeWidget>
                           widget.isActive ? 0.3 : 0.8
                         ),
                         blurRadius: 8.0,
-                        offset: Offset(-2, -2),
+                        offset: const Offset(-2, -2),
                         spreadRadius: -4,
                       ),
                     ],
@@ -213,7 +213,7 @@ class _EnhancedNodeWidgetState extends State<EnhancedNodeWidget>
                                   ? [
                                       Shadow(
                                         color: Colors.black.withOpacity(0.3),
-                                        offset: Offset(1, 1),
+                                        offset: const Offset(1, 1),
                                         blurRadius: 2,
                                       ),
                                     ]
@@ -223,9 +223,9 @@ class _EnhancedNodeWidgetState extends State<EnhancedNodeWidget>
                           
                           // Children count badge
                           if (widget.node.children.isNotEmpty) ...[
-                            SizedBox(height: 3),
+                            const SizedBox(height: 3),
                             Container(
-                              padding: EdgeInsets.symmetric(
+                              padding: const EdgeInsets.symmetric(
                                 horizontal: 8,
                                 vertical: 2,
                               ),
