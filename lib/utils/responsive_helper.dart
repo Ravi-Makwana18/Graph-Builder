@@ -30,27 +30,27 @@ class ResponsiveHelper {
 
   // Responsive padding
   static EdgeInsets getHorizontalPadding(double width) {
-    if (width < mobileBreakpoint) return EdgeInsets.symmetric(horizontal: 12);
-    if (width < mobileLargeBreakpoint) return EdgeInsets.symmetric(horizontal: 16);
-    if (width < tabletBreakpoint) return EdgeInsets.symmetric(horizontal: 20);
-    if (width < tabletLargeBreakpoint) return EdgeInsets.symmetric(horizontal: 32);
-    return EdgeInsets.symmetric(horizontal: 48);
+    if (width < mobileBreakpoint) return const EdgeInsets.symmetric(horizontal: 12);
+    if (width < mobileLargeBreakpoint) return const EdgeInsets.symmetric(horizontal: 16);
+    if (width < tabletBreakpoint) return const EdgeInsets.symmetric(horizontal: 20);
+    if (width < tabletLargeBreakpoint) return const EdgeInsets.symmetric(horizontal: 32);
+    return const EdgeInsets.symmetric(horizontal: 48);
   }
 
   static EdgeInsets getVerticalPadding(double width) {
-    if (width < mobileBreakpoint) return EdgeInsets.symmetric(vertical: 16);
-    if (width < mobileLargeBreakpoint) return EdgeInsets.symmetric(vertical: 20);
-    if (width < tabletBreakpoint) return EdgeInsets.symmetric(vertical: 24);
-    if (width < tabletLargeBreakpoint) return EdgeInsets.symmetric(vertical: 32);
-    return EdgeInsets.symmetric(vertical: 40);
+    if (width < mobileBreakpoint) return const EdgeInsets.symmetric(vertical: 16);
+    if (width < mobileLargeBreakpoint) return const EdgeInsets.symmetric(vertical: 20);
+    if (width < tabletBreakpoint) return const EdgeInsets.symmetric(vertical: 24);
+    if (width < tabletLargeBreakpoint) return const EdgeInsets.symmetric(vertical: 32);
+    return const EdgeInsets.symmetric(vertical: 40);
   }
 
   static EdgeInsets getSectionPadding(double width) {
-    if (width < mobileBreakpoint) return EdgeInsets.symmetric(horizontal: 12, vertical: 20);
-    if (width < mobileLargeBreakpoint) return EdgeInsets.symmetric(horizontal: 16, vertical: 24);
-    if (width < tabletBreakpoint) return EdgeInsets.symmetric(horizontal: 20, vertical: 32);
-    if (width < tabletLargeBreakpoint) return EdgeInsets.symmetric(horizontal: 32, vertical: 40);
-    return EdgeInsets.symmetric(horizontal: 48, vertical: 48);
+    if (width < mobileBreakpoint) return const EdgeInsets.symmetric(horizontal: 12, vertical: 20);
+    if (width < mobileLargeBreakpoint) return const EdgeInsets.symmetric(horizontal: 16, vertical: 24);
+    if (width < tabletBreakpoint) return const EdgeInsets.symmetric(horizontal: 20, vertical: 32);
+    if (width < tabletLargeBreakpoint) return const EdgeInsets.symmetric(horizontal: 32, vertical: 40);
+    return const EdgeInsets.symmetric(horizontal: 48, vertical: 48);
   }
 
   // Responsive font sizes
@@ -108,7 +108,7 @@ class ResponsiveHelper {
   // Button sizing
   static Size getButtonSize(double width, {bool isSecondary = false}) {
     if (width < mobileLargeBreakpoint) {
-      return Size(double.infinity, 48);
+      return const Size(double.infinity, 48);
     }
     return Size(isSecondary ? 140 : 160, 48);
   }
@@ -118,6 +118,6 @@ class ResponsiveHelper {
     if (width < tabletLargeBreakpoint) {
       return BoxConstraints(maxWidth: width * 0.95);
     }
-    return BoxConstraints(maxWidth: 1200);
+    return const BoxConstraints(maxWidth: 1200);
   }
 }
