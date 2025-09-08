@@ -354,7 +354,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     Container(
                       padding: EdgeInsets.all(isVerySmall ? 2 : (isSmall ? 3 : 4)),
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(
+                        gradient: const LinearGradient(
                           colors: [AppTheme.primaryColor, AppTheme.secondaryColor],
                         ),
                         borderRadius: BorderRadius.circular(isVerySmall ? 4 : 6),
@@ -441,7 +441,6 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildCompactStats(TreeProvider treeProvider, double screenWidth) {
     final isVerySmall = screenWidth < 320;
     final isSmall = screenWidth < 600;
-    final isTablet = screenWidth >= 600 && screenWidth < 1024;
     
     return Container(
       padding: EdgeInsets.symmetric(
@@ -726,40 +725,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         );
       },
-    );
-  }
-
-  Widget _buildToolbarButton(IconData icon, String tooltip, VoidCallback onPressed, double screenWidth) {
-    final isVerySmall = screenWidth < 320;
-    final isSmall = screenWidth < 600;
-    final isTablet = screenWidth >= 600 && screenWidth < 1024;
-    
-    return Tooltip(
-      message: tooltip,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onPressed,
-          borderRadius: BorderRadius.circular(isVerySmall ? 6 : (isSmall ? 8 : 10)),
-          child: Container(
-            width: isVerySmall ? 28 : (isSmall ? 32 : (isTablet ? 36 : 40)),
-            height: isVerySmall ? 28 : (isSmall ? 32 : (isTablet ? 36 : 40)),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(isVerySmall ? 6 : (isSmall ? 8 : 10)),
-              color: Colors.grey.shade50,
-              border: Border.all(
-                color: AppTheme.primaryColor.withOpacity(0.1),
-                width: 0.5,
-              ),
-            ),
-            child: Icon(
-              icon,
-              color: AppTheme.primaryColor,
-              size: isVerySmall ? 12 : (isSmall ? 14 : (isTablet ? 16 : 18)),
-            ),
-          ),
-        ),
-      ),
     );
   }
 
@@ -1079,28 +1044,6 @@ class _HomeScreenState extends State<HomeScreen> {
       AppTheme.successColor,
       Icons.check_circle,
     );
-  }
-
-  // Zoom and View Controls (implement these based on your TreeCanvas)
-  void _handleZoomIn() {
-    // Implement zoom in functionality
-    // This should communicate with your TreeCanvas widget
-    _showSnackBar('Zoom In', AppTheme.primaryColor, Icons.zoom_in);
-  }
-
-  void _handleZoomOut() {
-    // Implement zoom out functionality
-    _showSnackBar('Zoom Out', AppTheme.primaryColor, Icons.zoom_out);
-  }
-
-  void _handleFitToScreen() {
-    // Implement fit to screen functionality
-    _showSnackBar('Fit to Screen', AppTheme.primaryColor, Icons.center_focus_strong);
-  }
-
-  void _handleResetView() {
-    // Implement reset view functionality
-    _showSnackBar('View Reset', AppTheme.primaryColor, Icons.refresh);
   }
 
   void _showSnackBar(String message, Color color, IconData icon) {
